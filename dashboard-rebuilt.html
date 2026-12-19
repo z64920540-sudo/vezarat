@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080f1c">
+<title>پنل مدیریت اطلاعات و مکاتبات | نسخه نمایشی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{
+ --bg:#080f1c;--panel:#111d30;--panel2:#16243a;--line:#263851;
+ --text:#edf3fb;--muted:#91a1b7;--blue:#3977d5;--cyan:#54c4d5;
+ --amber:#e5ad4c;--red:#e46b72;--green:#4cbd91;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -10%,#1a3150 0,transparent 42%),var(--bg);color:var(--text);font-family:Vazirmatn,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:1220px;margin:auto;padding:22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 20px;background:#0d192a;border:1px solid var(--line);border-radius:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:13px;font-size:18px;font-weight:800}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#2c69bb,#1d3d6c);display:grid;place-items:center;font-size:22px}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500}
+.topmeta{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px}
+.statusdot{display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;margin-left:7px}
+.demo-tag{border:1px solid #6b5630;color:#e8c47e;background:#342a19;padding:5px 10px;border-radius:7px;font-size:11px;font-weight:700}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px}
+.sidebar{background:#0d192a;border:1px solid var(--line);border-radius:17px;padding:18px;height:max-content;position:sticky;top:15px}
+.sidehead{color:#71849f;font-size:11px;font-weight:800;margin:6px 10px 13px}
+.nav{width:100%;display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid transparent;border-radius:10px;color:#aab8ca;background:transparent;text-align:right;margin:5px 0;font-size:13px}
+.nav:hover{background:#172a42;color:#fff}
+.nav.active{background:linear-gradient(90deg,#1d3b64,#18304f);color:#fff;border-color:#31527c}
+.nav .ico{width:22px;text-align:center;font-size:17px}
+.sidefoot{border-top:1px solid var(--line);margin-top:20px;padding:16px 9px 3px;color:#7f91a9;font-size:11px;line-height:2}
+main{min-width:0}
+.crumb{color:#8495ad;font-size:12px;margin:2px 3px 17px}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.heading h1{font-size:27px;margin:0 0 5px;font-weight:900}
+.heading p{margin:0;color:var(--muted);font-size:13px}
+.caseid{background:#101f33;border:1px solid var(--line);padding:10px 14px;border-radius:10px;color:#c5d3e4;font-size:12px;white-space:nowrap}
+.demo-banner{padding:10px 13px;margin:0 0 16px;border:1px solid #66522e;background:#2b251a;color:#e8c985;border-radius:9px;font-size:11px;line-height:1.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:17px}
+.stat,.panel{background:linear-gradient(145deg,#15253c,#101b2d);border:1px solid var(--line);border-radius:14px}
+.stat{padding:16px 17px;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--blue)}
+.slabel{color:var(--muted);font-size:12px;margin-bottom:8px}
+.stat strong{font-size:17px}
+.mini{font-size:11px;color:#8294ac;margin-top:5px}
+.panel{padding:21px;margin-bottom:16px;box-shadow:0 14px 30px #0002}
+.paneltitle{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #263750;padding-bottom:14px;margin-bottom:17px}
+.paneltitle h2{font-size:16px;margin:0;font-weight:800}
+.paneltitle span{font-size:11px;color:#8294ac}
+.profile{display:grid;grid-template-columns:90px 1fr;gap:20px;align-items:start}
+.avatar{height:84px;width:84px;border-radius:17px;background:linear-gradient(145deg,#263f61,#17263b);border:1px solid #405675;display:grid;place-items:center;font-size:34px;color:#a9c5e7}
+.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 25px}
+.detail label{display:block;color:#8294aa;font-size:11px;margin-bottom:5px}
+.detail strong{font-size:13px;font-weight:700;line-height:1.8}
+.badge{display:inline-flex;align-items:center;gap:7px;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:700}
+.badge.amber{background:#392e1b;color:#efc575;border:1px solid #5b4929}
+.badge.green{background:#19362d;color:#9cddbd;border:1px solid #315c4b}
+.report{border-right:3px solid var(--amber);background:#0c1728;border-radius:9px;padding:17px 18px;color:#c5d0df;font-size:13px;line-height:2.2}
+.timeline{display:grid;gap:13px}
+.event{display:flex;gap:13px;align-items:flex-start;color:#c6d1df;font-size:13px}
+.event i{width:9px;height:9px;flex:none;border-radius:50%;background:var(--cyan);margin-top:7px}
+.event small{display:block;color:#71849d;margin-top:3px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:11px 17px;font-weight:800}
+.primary{background:linear-gradient(135deg,#3679d8,#2758a6);color:#fff}
+.ghost{background:#1b2c44;border:1px solid #344b69;color:#d4dfed}
+.disclaimer{color:#71839b;font-size:10px;text-align:center;line-height:1.9;margin:19px 0}
+.page{display:none}.page.active{display:block}
+.list{display:grid;gap:9px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;background:#0c1728;border:1px solid #263a54;border-radius:9px;color:#d7e1ed;font-size:13px}
+.row small{display:block;color:#8294aa;margin-top:4px;font-size:10px}
+.pill{font-size:10px;padding:4px 8px;border:1px solid #355d4d;background:#19362d;color:#9cddbd;border-radius:6px;white-space:nowrap}
+.pill.pending{border-color:#5b4929;background:#392e1b;color:#efc575}
+.form-field{margin:13px 0}
+.form-field label{display:block;color:#9baac0;font-size:12px;margin-bottom:7px}
+.form-field input,.form-field textarea{width:100%;border:1px solid #354b68;background:#0a1525;color:white;border-radius:9px;padding:12px;outline:none}
+.form-field textarea{min-height:130px;resize:vertical;line-height:1.9}
+.form-field input:focus,.form-field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3977d522}
+.message{background:#0b1728;border:1px solid #263a54;border-right:3px solid var(--cyan);padding:12px 14px;border-radius:9px;margin:9px 0;line-height:1.9;font-size:13px;overflow-wrap:anywhere}
+.message small{display:block;color:#71849e;font-size:10px;margin-bottom:4px}
+.empty{padding:24px;text-align:center;color:#8294aa;border:1px dashed #344b69;border-radius:9px;font-size:12px}
+.modal-backdrop{position:fixed;inset:0;z-index:20;background:#020711d9;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal{width:min(440px,100%);background:#111e32;border:1px solid #38506e;border-radius:18px;padding:24px;box-shadow:0 25px 80px #000b}
+.modal h2{margin:0 0 8px;font-size:20px}
+.modal p{color:#9baac0;font-size:12px;line-height:2}
+.modal .btn{width:100%;margin-top:8px}
+.hidden{display:none!important}
+@media(max-width:800px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:static;display:flex;overflow:auto;gap:5px;padding:10px}
+ .sidehead,.sidefoot{display:none}
+ .nav{white-space:nowrap;width:auto;flex:none;margin:0;padding:10px}
+ .stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+ .app{padding:12px}.top{padding:12px}.brand{font-size:14px}.topmeta{font-size:10px;gap:7px}
+ .heading h1{font-size:22px}.heading{align-items:flex-start;flex-direction:column}
+ .stats{grid-template-columns:1fr}.profile{grid-template-columns:1fr}.avatar{width:65px;height:65px}
+ .details{grid-template-columns:1fr 1fr;gap:12px}.panel{padding:16px}.caseid{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="modal-backdrop" id="welcomeGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+ <div class="modal">
+  <h2 id="gateTitle">خوش آمدید</h2>
+  <p>این یک داشبورد مستقل و نمایشی است. اطلاعات این نسخه ساختگی هستند و سامانه به هیچ سازمان یا پایگاه داده‌ای متصل نیست.</p>
+  <p>برای مشاهده محیط نمونه، دکمه زیر را انتخاب کنید. ورود یا احراز هویت واقعی انجام نمی‌شود.</p>
+  <button class="btn primary" id="enterDemo">ورود به محیط نمایشی</button>
+ </div>
+</div>
+
+<div class="app" id="app" inert>
+<header class="top">
+ <div class="brand"><div class="logo">⌘</div><div>پنل مدیریت اطلاعات و مکاتبات<small>محیط مستقل نمایشی و مدیریت اطلاعات</small></div></div>
+ <div class="topmeta"><span><i class="statusdot"></i>وضعیت محیط: فعال</span><span class="demo-tag">نسخه نمایشی</span></div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+ <div class="sidehead">ناوبری اصلی</div>
+ <button class="nav active" data-page="overview"><span class="ico">▦</span>نمای کلی</button>
+ <button class="nav" data-page="profile"><span class="ico">▤</span>مشخصات پرونده</button>
+ <button class="nav" data-page="reports"><span class="ico">◉</span>گزارش‌ها و سوابق</button>
+ <button class="nav" data-page="missions"><span class="ico">◈</span>موارد پیگیری</button>
+ <button class="nav" data-page="documents"><span class="ico">▣</span>مدارک نمونه</button>
+ <button class="nav" data-page="messages"><span class="ico">✉</span>مکاتبات</button>
+ <button class="nav" data-page="activity"><span class="ico">◷</span>سوابق فعالیت</button>
+ <div class="sidefoot">محیط آزمایشی · داده‌های نمونه<br>DEMO-1405</div>
+</aside>
+
+<main>
+<section class="page active" id="page-overview">
+ <div class="crumb">خانه　/　داشبورد　/　نمای کلی</div>
+ <div class="demo-banner">⚠ این صفحه صرفاً یک نمونه رابط کاربری است؛ هیچ وابستگی، تأیید یا اتصال رسمی ندارد و تمام اطلاعات آن ساختگی است.</div>
+ <div class="heading"><div><h1>نمای کلی پرونده</h1><p>خلاصه اطلاعات ثبت‌شده و آخرین وضعیت نمونه</p></div><div class="caseid">شناسه نمونه: <b>DEMO-1405-001</b></div></div>
+ <div class="stats">
+  <div class="stat"><div class="slabel">وضعیت فعلی</div><strong><span class="badge amber">● در حال بررسی</span></strong><div class="mini">وضعیت آزمایشی</div></div>
+  <div class="stat"><div class="slabel">سطح نمایش</div><strong>عمومی</strong><div class="mini">اطلاعات غیرواقعی</div></div>
+  <div class="stat"><div class="slabel">آخرین بروزرسانی</div><strong id="todayDate">—</strong><div class="mini">تاریخ دستگاه شما</div></div>
+ </div>
+ <section class="panel">
+  <div class="paneltitle"><h2>▣　مشخصات پرونده</h2><span>بخش ۰۱ / اطلاعات پایه</span></div>
+  <div class="profile"><div class="avatar">♙</div><div class="details">
+   <div class="detail"><label>نام نمایشی</label><strong>کاربر نمونه</strong></div>
+   <div class="detail"><label>شناسه پرونده</label><strong>DEMO-1405-001</strong></div>
+   <div class="detail"><label>واحد</label><strong>واحد نمونه طراحی و مهندسی</strong></div>
+   <div class="detail"><label>وضعیت</label><strong><span class="badge amber">در حال بررسی</span></strong></div>
+   <div class="detail"><label>محل ثبت</label><strong>محیط آزمایشی</strong></div>
+   <div class="detail"><label>دسته‌بندی</label><strong>اطلاعات عمومی نمونه</strong></div>
+  </div></div>
+ </section>
+ <section class="panel"><div class="paneltitle"><h2>⚠　گزارش نمونه</h2><span>بخش ۰۲ / گزارش ثبت‌شده</span></div>
+  <div class="report">این متن صرفاً برای نمایش چیدمان بخش گزارش نوشته شده است و به شخص، پرونده یا رویداد واقعی اشاره ندارد. هرگونه تصمیم‌گیری درباره اطلاعات واقعی باید بر پایه مستندات معتبر و مجوزهای قانونی انجام شود.</div>
+ </section>
+ <section class="panel"><div class="paneltitle"><h2>◷　گزارش‌ها و سوابق</h2><span>بخش ۰۳ / تاریخچه</span></div>
+  <div class="timeline" id="overviewTimeline">
+   <div class="event"><i></i><div>ثبت اولیه اطلاعات نمونه<small>رویداد نمایشی</small></div></div>
+   <div class="event"><i></i><div>افزودن گزارش خلاصه<small>رویداد نمایشی</small></div></div>
+   <div class="event"><i></i><div>به‌روزرسانی وضعیت<small>رویداد نمایشی</small></div></div>
+  </div>
+ </section>
+ <div class="actions"><button class="btn primary" data-go="messages">ارسال توضیحات و مکاتبات ←</button><button class="btn ghost" id="scrollTop">بازگشت به بالا</button></div>
+ <div class="disclaimer">این سامانه صرفاً نمونه‌ای برای نمایش رابط کاربری و مدیریت داده‌های آزمایشی است. اطلاعات واقعی یا محرمانه در آن وارد نکنید.</div>
+</section>
+
+<section class="page" id="page-profile">
+ <div class="crumb">خانه　/　داشبورد　/　مشخصات پرونده</div>
+ <div class="heading"><div><h1>مشخصات پرونده</h1><p>فیلدهای نمونه و غیرواقعی</p></div><div class="caseid">DEMO-1405-001</div></div>
+ <div class="demo-banner">تمام مشخصات این بخش ساختگی و صرفاً برای نمایش فرم هستند.</div>
+ <section class="panel"><div class="paneltitle"><h2>اطلاعات پایه</h2><span>نمایش نمونه</span></div>
+  <div class="details">
+   <div class="detail"><label>نام نمایشی</label><strong>کاربر نمونه</strong></div><div class="detail"><label>شناسه</label><strong>USR-DEMO-001</strong></div>
+   <div class="detail"><label>واحد سازمانی نمونه</label><strong>واحد طراحی</strong></div><div class="detail"><label>تاریخ ایجاد</label><strong>۱۴۰۵/۰۹/۲۵</strong></div>
+   <div class="detail"><label>وضعیت</label><strong><span class="badge green">فعال در محیط آزمایشی</span></strong></div><div class="detail"><label>سطح دسترسی</label><strong>نمایشی</strong></div>
+  </div>
+ </section>
+</section>
+
+<section class="page" id="page-reports">
+ <div class="crumb">خانه　/　داشبورد　/　گزارش‌ها</div><div class="heading"><div><h1>گزارش‌ها و سوابق</h1><p>فهرست گزارش‌های ساختگی این نسخه</p></div></div>
+ <section class="panel"><div class="paneltitle"><h2>فهرست گزارش‌ها</h2><span>۶ مورد نمونه</span></div><div class="list">
+  <div class="row"><span>گزارش ۰۱ — جمع‌بندی فعالیت<small>شناسه: R-001</small></span><span class="pill">ثبت‌شده</span></div>
+  <div class="row"><span>گزارش ۰۲ — ارزیابی وضعیت<small>شناسه: R-002</small></span><span class="pill">ثبت‌شده</span></div>
+  <div class="row"><span>گزارش ۰۳ — تحلیل رویدادهای اخیر<small>شناسه: R-003</small></span><span class="pill pending">در انتظار</span></div>
+  <div class="row"><span>گزارش ۰۴ — صورت‌جلسه هماهنگی<small>شناسه: R-004</small></span><span class="pill">ثبت‌شده</span></div>
+  <div class="row"><span>گزارش ۰۵ — بررسی داده‌های تمرینی<small>شناسه: R-005</small></span><span class="pill">ثبت‌شده</span></div>
+  <div class="row"><span>گزارش ۰۶ — گزارش نهایی نمونه<small>شناسه: R-006</small></span><span class="pill pending">در انتظار</span></div>
+ </div></section>
+</section>
+
+<section class="page" id="page-missions">
+ <div class="crumb">خانه　/　داشبورد　/　موارد پیگیری</div><div class="heading"><div><h1>موارد پیگیری</h1><p>موارد کاری ساختگی برای نمایش فهرست‌ها</p></div></div>
+ <section class="panel"><div class="paneltitle"><h2>فهرست موارد</h2><span>۵ مورد نمونه</span></div><div class="list">
+  <div class="row"><span>مورد ۰۱ — تکمیل اطلاعات<small>شناسه: T-001</small></span><span class="pill pending">در حال انجام</span></div>
+  <div class="row"><span>مورد ۰۲ — بازبینی مستندات<small>شناسه: T-002</small></span><span class="pill">تکمیل‌شده</span></div>
+  <div class="row"><span>مورد ۰۳ — تهیه خلاصه<small>شناسه: T-003</small></span><span class="pill pending">در انتظار</span></div>
+  <div class="row"><span>مورد ۰۴ — کنترل کیفیت<small>شناسه: T-004</small></span><span class="pill">تکمیل‌شده</span></div>
+  <div class="row"><span>مورد ۰۵ — بایگانی نهایی<small>شناسه: T-005</small></span><span class="pill pending">در حال انجام</span></div>
+ </div></section>
+</section>
+
+<section class="page" id="page-documents">
+ <div class="crumb">خانه　/　داشبورد　/　مدارک نمونه</div><div class="heading"><div><h1>مدارک نمونه</h1><p>فهرست اسناد آزمایشی</p></div></div>
+ <section class="panel"><div class="paneltitle"><h2>آرشیو اسناد</h2><span>۴ مورد نمونه</span></div><div class="list">
+  <div class="row"><span>سند پایه نمونه<small>DOC-001 · فایل نمایشی</small></span><span class="pill">موجود</span></div>
+  <div class="row"><span>پیوست تصویری نمونه<small>DOC-002 · فایل نمایشی</small></span><span class="pill">موجود</span></div>
+  <div class="row"><span>فرم ارزیابی<small>DOC-003 · فایل نمایشی</small></span><span class="pill pending">در حال تکمیل</span></div>
+  <div class="row"><span>صورت‌جلسه نمونه<small>DOC-004 · فایل نمایشی</small></span><span class="pill">موجود</span></div>
+ </div></section>
+</section>
+
+<section class="page" id="page-messages">
+ <div class="crumb">خانه　/　داشبورد　/　مکاتبات</div><div class="heading"><div><h1>مکاتبات و توضیحات</h1><p>پیام‌ها فقط در همین مرورگر ذخیره می‌شوند.</p></div></div>
+ <section class="panel"><div class="paneltitle"><h2>پیام‌های ثبت‌شده</h2><span>ذخیره محلی</span></div><div id="messageList"><div class="empty">هنوز پیامی ثبت نشده است.</div></div>
+  <div class="form-field"><label for="messageText">متن توضیحات</label><textarea id="messageText" maxlength="4000" placeholder="متن پیام خود را بنویسید..."></textarea></div>
+  <div class="actions"><button class="btn primary" id="sendMessage">ثبت پیام</button><button class="btn ghost" id="clearMessages">پاک‌کردن پیام‌های محلی</button></div>
+ </section>
+</section>
+
+<section class="page" id="page-activity">
+ <div class="crumb">خانه　/　داشبورد　/　سوابق فعالیت</div><div class="heading"><div><h1>سوابق فعالیت</h1><p>رویدادهای همین نشست در مرورگر</p></div></div>
+ <section class="panel"><div class="paneltitle"><h2>آخرین فعالیت‌ها</h2><span>ثبت محلی</span></div><div class="timeline" id="activityList"><div class="empty">هنوز فعالیتی ثبت نشده است.</div></div></section>
+</section>
+</main>
+</div>
+</div>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const nav=[...document.querySelectorAll('.nav')];
+ const pages=[...document.querySelectorAll('.page')];
+ const activities=[];
+ const date=new Intl.DateTimeFormat('fa-IR',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ $('todayDate').textContent=date;
+ const record=text=>{
+  const stamp=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit'}).format(new Date());
+  activities.unshift({text,stamp});
+  renderActivity();
+ };
+ const openPage=key=>{
+  nav.forEach(n=>n.classList.toggle('active',n.dataset.page===key));
+  pages.forEach(p=>p.classList.toggle('active',p.id==='page-'+key));
+  const label=nav.find(n=>n.dataset.page===key)?.innerText.trim()||key;
+  record('بازدید از بخش «'+label+'»');
+  window.scrollTo({top:0,behavior:'smooth'});
+ };
+ nav.forEach(n=>n.addEventListener('click',()=>openPage(n.dataset.page)));
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.go)));
+ $('scrollTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+ const loadMessages=()=>{
+  let messages=[];
+  try{messages=JSON.parse(localStorage.getItem('demoDashboardMessages')||'[]')}catch(e){}
+  const host=$('messageList');
+  host.innerHTML='';
+  if(!messages.length){host.innerHTML='<div class="empty">هنوز پیامی ثبت نشده است.</div>';return}
+  messages.forEach(m=>{
+   const box=document.createElement('div');box.className='message';
+   const small=document.createElement('small');small.textContent='پیام ثبت‌شده · '+m.date;
+   const body=document.createElement('div');body.textContent=m.text;
+   box.append(small,body);host.append(box);
+  });
+ };
+ $('sendMessage').addEventListener('click',()=>{
+  const text=$('messageText').value.trim();if(!text)return;
+  let messages=[];try{messages=JSON.parse(localStorage.getItem('demoDashboardMessages')||'[]')}catch(e){}
+  const dateText=new Intl.DateTimeFormat('fa-IR',{dateStyle:'short',timeStyle:'short'}).format(new Date());
+  messages.push({text,date:dateText});
+  try{localStorage.setItem('demoDashboardMessages',JSON.stringify(messages));$('messageText').value='';loadMessages();record('ثبت یک پیام جدید در مکاتبات')}catch(e){alert('ذخیره‌سازی محلی در این مرورگر در دسترس نیست.')}
+ });
+ $('clearMessages').addEventListener('click',()=>{
+  if(!confirm('پیام‌های ذخیره‌شده در همین مرورگر پاک شوند؟'))return;
+  localStorage.removeItem('demoDashboardMessages');loadMessages();record('پاک‌کردن پیام‌های محلی');
+ });
+ function renderActivity(){
+  const host=$('activityList');host.innerHTML='';
+  if(!activities.length){host.innerHTML='<div class="empty">هنوز فعالیتی ثبت نشده است.</div>';return}
+  activities.forEach(a=>{const row=document.createElement('div');row.className='event';const dot=document.createElement('i');const text=document.createElement('div');text.textContent=a.text;const small=document.createElement('small');small.textContent=a.stamp;text.append(small);row.append(dot,text);host.append(row)});
+ }
+ $('enterDemo').addEventListener('click',()=>{
+  $('welcomeGate').remove();$('app').removeAttribute('inert');record('ورود به محیط نمایشی');loadMessages();
+ });
+})();
+</script>
+</body>
+</html>
